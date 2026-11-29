@@ -403,7 +403,7 @@ class ComponentsScreenshotTest {
                     onOpenSettings = {},
                     onOpenHistory = {},
                     onOpenAccount = {},
-                    userName = "Julian Bocanegra",
+                    userName = "Ana Pérez",
                     syncStatus = SyncStatus.Pending(2),
                     today = TODAY,
                 )
@@ -454,7 +454,7 @@ class ComponentsScreenshotTest {
                                 Money.ofPesos(86_400),
                                 Instant.parse("2026-10-17T18:10:00Z"),
                                 "Compra ÉXITO Calle 80",
-                                "2309",
+                                "4471",
                             ),
                             TransactionDraft(
                                 UUID(9, 2),
@@ -1030,15 +1030,15 @@ class ComponentsScreenshotTest {
 
     @Composable
     private fun Login() {
-        LoginContent(LoginUiState(identifier = "julian@correo.com"), sessionExpired = false, {}, {}, {}, {})
+        LoginContent(LoginUiState(identifier = "ana@correo.com"), sessionExpired = false, {}, {}, {}, {})
     }
 
     @Composable
     private fun RegisterWithErrors() {
         RegisterContent(
             RegisterUiState(
-                displayName = "Julian",
-                email = "julian@correo",
+                displayName = "Ana",
+                email = "ana@correo",
                 username = "jb",
                 errors =
                     mapOf(

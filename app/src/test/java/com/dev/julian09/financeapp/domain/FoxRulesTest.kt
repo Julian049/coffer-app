@@ -13,7 +13,7 @@ import java.math.BigDecimal
 import java.time.LocalDate
 import java.util.UUID
 
-/** The order approved by the PO (2026-10-17): the first rule that holds wins. */
+/** The order approved (2026-10-17): the first rule that holds wins. */
 class FoxRulesTest {
     private fun pesos(value: Long) = Money.ofPesos(value)
 

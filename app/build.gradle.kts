@@ -11,9 +11,9 @@ plugins {
 
 android {
     namespace = "com.dev.julian09.financeapp"
-    // Compiling against 37 lets current AndroidX and OkHttp 5 build; behavior still follows targetSdk 36
+    // Compiling against 37.1 lets current AndroidX (Compose 1.13) and OkHttp 5 build; behavior still follows targetSdk 36
     compileSdk {
-        version = release(37)
+        version = release(37) { minorApiLevel = 1 }
     }
 
     defaultConfig {
@@ -21,8 +21,8 @@ android {
         minSdk = 31
         targetSdk = 36
         // versionCode = MAJOR*10000 + MINOR*100 + PATCH (manage-config §3.1.2)
-        versionCode = 20500
-        versionName = "2.5.0"
+        versionCode = 20501
+        versionName = "2.5.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -52,7 +52,7 @@ android {
         }
     }
 
-    // Suffixes let staging and release live side by side on the PO's phone (manage-config §5.3)
+    // Suffixes let staging and release live side by side on one phone (manage-config §5.3)
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"

@@ -67,12 +67,12 @@ class DraftRulesTest {
     @After
     fun close() = f.db.close()
 
-    private suspend fun card(digits: String = "2309") = f.account("Tarjeta $digits").also { SetLastDigits(f.accounts, sync)(it, digits) }
+    private suspend fun card(digits: String = "4471") = f.account("Tarjeta $digits").also { SetLastDigits(f.accounts, sync)(it, digits) }
 
     private suspend fun draft(
         merchant: String,
         pesos: Long,
-        digits: String = "2309",
+        digits: String = "4471",
         type: String = "EXPENSE",
         source: String = "BANCOLOMBIA",
         at: Instant = Instant.parse("2026-10-01T12:00:00Z").plusSeconds(3600 * ++hour),
@@ -115,7 +115,7 @@ class DraftRulesTest {
         note: String,
         category: UUID,
         account: UUID,
-        digits: String = "2309",
+        digits: String = "4471",
         type: String = "EXPENSE",
     ) = reviewDraft(draft(merchant, pesos, digits, type), note, category, account)
 
@@ -329,9 +329,9 @@ class DraftRulesTest {
             val rappi = f.account("RappiCuenta")
             f.mailRules.save("RAPPICUENTA", null, rappi)
             val at = Instant.parse("2026-10-29T15:36:00Z")
-            draft("@rp1077", 500_000, at = at)
+            draft("@demo123", 500_000, at = at)
             draft("Bancolombia", 500_000, digits = "", type = "INCOME", source = "RAPPICUENTA", at = at.plusSeconds(40))
-            save(DraftRuleInput(merchant = "@rp1077", note = "Ahorro", categoryId = salary))
+            save(DraftRuleInput(merchant = "@demo123", note = "Ahorro", categoryId = salary))
             assertEquals(0, auto())
             // The pending income and the transfer (one draft for both halves) still wait
             assertEquals(

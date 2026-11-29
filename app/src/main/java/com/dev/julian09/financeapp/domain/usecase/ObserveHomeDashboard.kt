@@ -26,7 +26,7 @@ import javax.inject.Inject
 
 data class HomeDashboard(
     val available: Money,
-    /** Percent against the close of [previousMonth]; null when there is nothing to compare (PO, 2026-10-17). */
+    /** Percent against the close of [previousMonth]; null when there is nothing to compare (2026-10-17). */
     val monthlyChange: BigDecimal?,
     val previousMonth: YearMonth,
     /** Every not deleted account; Home shows the active ones and names movements with all of them. */
@@ -54,7 +54,7 @@ data class HomeDashboard(
         }
 
     /**
-     * What «Personalizado» subtracts for [debt] (2.5, PO 2026-11-24): a loan's whole debt; a card's whole debt or, when
+     * What «Personalizado» subtracts for [debt] (2.5, 2026-11-24): a loan's whole debt; a card's whole debt or, when
      * marked «Solo el periodo», this period's payment; less what is left of the purchases left out (their unpaid
      * principal, or their installment of this period).
      */
@@ -123,7 +123,7 @@ class ObserveHomeDashboard
                 combine(cards(), netPrefs.observe()) { all, choices -> all.associateBy { it.card.accountId } to choices },
             ) { (now, atClose), (thisMonth, lastMonth, count), recent, pending, (overviews, choices) ->
                 val available = BalanceCalculator.available(now)
-                // Same accounts as today that already existed then: a new account has no previous close (PO, 2026-10-17)
+                // Same accounts as today that already existed then: a new account has no previous close (2026-10-17)
                 val activeNow = now.filter { it.account.active }.map { it.account.id }.toSet()
                 val previousClose =
                     BalanceCalculator.available(

@@ -45,4 +45,4 @@ fun authBody(
     access: String,
     refresh: String,
 ) = """{"accessToken":"$access","accessTokenExpiresAt":"2026-10-17T03:00:00Z","refreshToken":"$refresh",
-       "user":{"id":"u-1","username":"julianb","displayName":"Julian","email":"julian@correo.com","currency":"COP"}}"""
+       "user":{"id":"u-1","username":"anap","displayName":"Ana","email":"ana@correo.com","currency":"COP"}}"""

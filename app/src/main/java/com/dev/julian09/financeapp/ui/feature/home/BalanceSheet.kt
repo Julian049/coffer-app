@@ -153,7 +153,7 @@ internal fun BalanceViews(
 }
 
 /**
- * Under a marked card (2.5, PO 2026-11-24): «Deuda total» or «Solo el periodo», and its installment purchases folded
+ * Under a marked card (2.5, 2026-11-24): «Deuda total» or «Solo el periodo», and its installment purchases folded
  * under «Compras a cuotas», each with its own mark and what it adds: what is left to pay, or this period's installment.
  */
 @Composable

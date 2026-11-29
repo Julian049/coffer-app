@@ -185,7 +185,7 @@ fun DraftRuleFormContent(
             Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Icon(Icons.Outlined.Bolt, contentDescription = null, tint = colors.iconOnContainer, modifier = Modifier.size(16.dp))
                 Text(
-                    // Saving a probable rule makes it sure (PO, 2026-11-23), so the note says what happens after Guardar
+                    // Saving a probable rule makes it sure (2026-11-23), so the note says what happens after Guardar
                     if (state.turnsSure) {
                         "Al guardar cambios, se registra directo en tu historial, con aviso y Deshacer."
                     } else {

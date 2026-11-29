@@ -35,7 +35,7 @@ fun normalizeMerchant(merchant: String): String =
 /**
  * ADR-0010: learns from the movements the user already made from drafts. [history] holds the earlier movements of the same
  * account and type that came from a draft, newest first. An expense is known by its merchant; an income carries no merchant in
- * the PO's use, so account and type are its key (2.4-05) and a blank title stays blank. Never decides alone: whoever applies
+ * real use, so account and type are its key (2.4-05) and a blank title stays blank. Never decides alone: whoever applies
  * a [DraftLevel.SURE] draft still excludes transfers, unknown accounts and amounts the history never had.
  */
 fun learn(

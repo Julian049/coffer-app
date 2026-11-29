@@ -72,7 +72,7 @@ private fun Recurring.normalized() =
         intervalUnit = intervalUnit.takeIf { frequency == Frequency.CUSTOM },
     )
 
-/** A start in the past begins at the first date from today on (PO, 2026-10-18): no backlog of overdue payments. */
+/** A start in the past begins at the first date from today on (2026-10-18): no backlog of overdue payments. */
 class CreateRecurring
     @Inject
     constructor(
@@ -253,7 +253,7 @@ class PayPending
         }
     }
 
-/** REQ-REC-06: no more pending payments; it leaves the list for good (PO, 2026-10-18). */
+/** REQ-REC-06: no more pending payments; it leaves the list for good (2026-10-18). */
 class EndRecurrence
     @Inject
     constructor(

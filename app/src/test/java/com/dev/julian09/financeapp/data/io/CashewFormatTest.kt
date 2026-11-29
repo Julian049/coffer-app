@@ -16,7 +16,7 @@ import org.junit.Test
 import java.time.Instant
 import java.time.ZoneId
 
-/** S8-DOM01 over an anonymized Cashew export with the same shape as the PO's (planning of S8, 2026-10-19). */
+/** S8-DOM01 over an anonymized Cashew export with the same shape as a real one (planning of S8, 2026-10-19). */
 class CashewFormatTest {
     private val bogota = ZoneId.of("America/Bogota")
 

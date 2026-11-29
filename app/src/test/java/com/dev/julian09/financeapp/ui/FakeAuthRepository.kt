@@ -7,7 +7,7 @@ import com.dev.julian09.financeapp.domain.model.UserProfile
 import com.dev.julian09.financeapp.domain.port.AuthRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 
-val PROFILE = UserProfile("u-1", "julianb", "Julian Bocanegra", "julian@correo.com", "COP", false)
+val PROFILE = UserProfile("u-1", "anap", "Ana Pérez", "ana@correo.com", "COP", false)
 
 /** Scripted AuthRepository for ViewModel tests: set [next] to the result the next call returns. */
 class FakeAuthRepository : AuthRepository {

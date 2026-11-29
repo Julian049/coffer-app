@@ -45,7 +45,7 @@ class TransactionDaoTest {
             f.tx("EXPENSE", 13, cash, at = Instant.parse("2026-10-07T13:00:00Z"))
             f.tx("EXPENSE", 9, cash, at = Instant.parse("2026-10-07T09:00:00Z"))
             f.tx("EXPENSE", 1, cash, at = Instant.parse("2026-09-30T23:00:00Z"))
-            // Newest first, as in Figma and REQ-TRX-12 (PO, 2026-10-18)
+            // Newest first, as in Figma and REQ-TRX-12 (2026-10-18)
             assertEquals(listOf(13L, 9L), amounts(october))
         }
 

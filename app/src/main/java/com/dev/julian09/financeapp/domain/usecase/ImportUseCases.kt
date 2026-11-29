@@ -329,7 +329,7 @@ internal fun sameRef(
     b: CategoryRef,
 ) = a.kind == b.kind && nameKey(a.name) == nameKey(b.name) && a.subcategory?.let(::nameKey) == b.subcategory?.let(::nameKey)
 
-/** Coffer's own format (detailed-design §6.9.9), column names in English (PO, 2026-10-19). */
+/** Coffer's own format (detailed-design §6.9.9), column names in English (2026-10-19). */
 val NATIVE_COLUMNS = listOf("date", "type", "amount", "account", "destination_account", "category", "subcategory", "tag", "note", "concept")
 
 private val NATIVE_DATE = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")

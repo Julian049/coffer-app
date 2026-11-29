@@ -9,5 +9,5 @@ class AuthNavHostTest {
     fun withoutASessionTheWelcomeComesFirst() = assertEquals(WelcomeRoute, authStart(expiredUser = null))
 
     @Test
-    fun anExpiredSessionGoesStraightToLogin() = assertEquals(LoginRoute, authStart(expiredUser = "julian"))
+    fun anExpiredSessionGoesStraightToLogin() = assertEquals(LoginRoute, authStart(expiredUser = "ana"))
 }

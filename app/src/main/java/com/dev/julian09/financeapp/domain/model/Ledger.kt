@@ -177,7 +177,7 @@ enum class NetBalanceMode {
 }
 
 /**
- * 2.5 «Personalizado», kept on the phone (PO, 2026-11-24): the cards counted by this period's payment instead of their
+ * 2.5 «Personalizado», kept on the phone (2026-11-24): the cards counted by this period's payment instead of their
  * whole debt, and the installment purchases left out.
  */
 data class NetChoices(

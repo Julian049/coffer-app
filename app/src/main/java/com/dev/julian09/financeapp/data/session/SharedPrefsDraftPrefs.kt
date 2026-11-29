@@ -10,7 +10,7 @@ import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** Stays on the phone (roadmap-v2.4 §4, open question: sync across devices only if the PO asks). */
+/** Stays on the phone (roadmap-v2.4 §4, open question: sync across devices only if needed). */
 @Singleton
 class SharedPrefsDraftPrefs
     @Inject
