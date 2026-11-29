@@ -32,7 +32,7 @@ class SessionStoreTest {
             DataStoreFactory.create(SessionFileSerializer(KeystoreCipher(), Json), scope = scope, produceFile = { file }),
         )
     private val session =
-        StoredSession("access-token-plain", "refresh-token-plain", StoredUser("u-1", "julianb", "Julian", "j@c.com", "COP"))
+        StoredSession("access-token-plain", "refresh-token-plain", StoredUser("u-1", "anap", "Ana", "j@c.com", "COP"))
 
     @After
     fun tearDown() {
@@ -48,7 +48,7 @@ class SessionStoreTest {
             assertEquals(session, store.current())
             val raw = file.readBytes().decodeToString()
             assertFalse("token stored in clear text", raw.contains("refresh-token-plain"))
-            assertFalse("username stored in clear text", raw.contains("julianb"))
+            assertFalse("username stored in clear text", raw.contains("anap"))
         }
 
     @Test

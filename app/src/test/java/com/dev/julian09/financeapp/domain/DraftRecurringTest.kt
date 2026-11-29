@@ -56,7 +56,7 @@ class DraftRecurringTest {
                     f.db
                         .accounts()
                         .get(it)!!
-                        .copy(lastDigits = "2309"),
+                        .copy(lastDigits = "4471"),
                 ),
             )
         }
@@ -96,7 +96,7 @@ class DraftRecurringTest {
                     pesos * 10_000,
                     t,
                     merchant,
-                    "2309",
+                    "4471",
                     t,
                     t,
                     syncState = SyncState.SYNCED,

@@ -99,7 +99,7 @@ sealed interface CategorySheet {
     ) : CategorySheet
 }
 
-/** Categorías (S4-UI03): totals of the current month by default (PO, 2026-10-17). */
+/** Categorías (S4-UI03): totals of the current month by default (2026-10-17). */
 @HiltViewModel
 class CategoriesViewModel
     @Inject

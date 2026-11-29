@@ -21,7 +21,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.util.UUID
 
-/** REQ-CAT-02, 03 and the PO decisions of 2026-10-17. */
+/** REQ-CAT-02, 03 and the decisions of 2026-10-17. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class DeleteCategoryTest {

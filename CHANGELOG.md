@@ -7,7 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Conectar correo: the Gmail filter step now filters by the sender's domain, so every address a bank sends from is forwarded (#260).
+
 ### Changed
+- Neutral wording in comments, the changelog and the PR template; tests, screenshots and the last-digits placeholder use invented data (#261).
 - compileSdk 37 -> 37.1, required by Compose 1.13 (BOM 2026.11.01); targetSdk stays 36.
 - Dependency bumps (Dependabot): Compose BOM 2026.11.01, kotlinx-serialization 1.13.0, Firebase Messaging 26.0.2, Robolectric 4.18.1, Roborazzi 1.79.0, KSP 2.3.14, Gradle 9.9.2.
 
@@ -69,7 +73,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Figma parity pass (PO report «Reporte 02», screen by screen against Figma `tiOOI1wfZyn2xaG9ENO9Wp`):
+- Figma parity pass (screen by screen against Figma `tiOOI1wfZyn2xaG9ENO9Wp`):
   - Inicio: the Coffer mark in the header, the balance card with Figma's spacing (NAV-APP-001), Próximos pagos unfolded as one card with a row per payment, its due pill and status (NAV-APP-016), tighter debts in «Elegir deudas» (NAV-APP-003) and the fox's texts for a near payment and a good month (CMP-APP-001).
   - Historial: no «Buscar» label (NAV-APP-004), Figma's filter icon (NAV-APP-007), the day's net in green or red (NAV-APP-005) and separators between the month totals (NAV-APP-006).
   - Gestión de cuentas: «Ver movimientos» right under its divider (NAV-APP-009) and Figma's «Pagar» icon (NAV-APP-010). Hoja · Eliminar definitivamente with a filled red button and a stronger warning (ACC-APP-002); the account type boxes share one height (ACC-APP-003).
@@ -84,7 +88,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Mail rules (#212): Room 12 adds `mail_rules`, synced as `mailRule` (server 2.3, V18). A provider, or a provider and its last 4 digits, sends its drafts to one account; the rule wins over the digits, and the digits only match the account types the provider accepts (`MailProvider.accepts`: a `T.Cred *6858` never lands in a savings account ending the same). `accountFor` in `domain/model/Mail.kt` holds the order.
+- Mail rules (#212): Room 12 adds `mail_rules`, synced as `mailRule` (server 2.3, V18). A provider, or a provider and its last 4 digits, sends its drafts to one account; the rule wins over the digits, and the digits only match the account types the provider accepts (`MailProvider.accepts`: a `T.Cred *NNNN` never lands in a savings account ending the same). `accountFor` in `domain/model/Mail.kt` holds the order.
 - One draft per transfer between own accounts (#213, REQ-COR-12): an expense and an income of the same amount at most 60 s apart whose accounts are known and different show as one «Transferencia» draft (`pairTransfers`, applied in `DraftRepositoryImpl.observeAll`). Aplicar writes the transfer and drops both halves; Revisar opens the transfer form already filled.
 
 - Ajustes → Correos → Proveedores de correo (#212, changes-ui-2.3 §3): the providers of `MailProviders` grouped by Asociados and Sin asociar, with their logos (`mail_logo_*`, cropped to a circle), Hoja · Asociar proveedor and Hoja · Asociar tarjeta de crédito (only credit cards, the 4 digits taken from the card and editable). «Sugiere un proveedor» shows as «Próximamente» until its destination is decided.
@@ -150,7 +154,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - «Últimos 4 dígitos» in accounts and in the card edit (REQ-COR-06)
 - The notice of transactions to review through Firebase Cloud Messaging (ADR-0016), set up from `coffer.firebase.*` Gradle properties instead of `google-services.json`; off while they are blank
 - Reportes detallados (S21, changes-ui-2.0 §3): «Resumen» and «Calendario» accesses, Gastos por categoría (pie and every category with its exact value), Detalle de categoría (vs. the month before to date, average, six months, subcategories, last movements and «Ver en Historial»), Resumen general (global filters sheet, a bar pair for every month of the period, tap a month to focus it, «En qué se fue») and Calendario (the balance at the end of each day, the day's movements and Hoja · Cuentas del calendario, saved on the phone). Fixed colors for the six base categories; any other goes into «Otras»
-- The animated fox (S22, FEATURE-09): `FoxMascot` assembles the 29 layers of the PO's handoff (`FOX_LAYERS`, generated from `manifest.json`) and gives each state its loop — breathing, waving and blinking, the coffee toast, floating Z, twinkles, the drip and the calendar sweep — with a 520 ms bounce on entry and a cross-fade between states; still when the system has animations off. Inicio and Bienvenida use it
+- The animated fox (S22, FEATURE-09): `FoxMascot` assembles the 29 layers of the design handoff (`FOX_LAYERS`, generated from `manifest.json`) and gives each state its loop — breathing, waving and blinking, the coffee toast, floating Z, twinkles, the drip and the calendar sweep — with a 520 ms bounce on entry and a cross-fade between states; still when the system has animations off. Inicio and Bienvenida use it
 - A colored dot per tag after the title of every movement, and beside the tag's name in Etiquetas, pinned tags and Detalle de etiqueta (changes-ui-2.0 §2)
 
 ### Changed
@@ -273,7 +277,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Loans (S10-H01 and H02, REQ-PRE-01 to 10, AT-HU14-1 and 2, #107, #108): Nueva cuenta → Préstamo opens Nuevo préstamo, detailed or simple. A detailed loan asks for the amount, the destination account, installments, payment day, rate (M.V. or E.A.), **fixed payment or fixed principal** (PO, 2026-10-20), first due date, life insurance and other costs, and shows the first installment; the money arrives as a transfer from the loan, not as income. "Ya lo estoy pagando" registers a loan in progress with today's balance, the installments left and the next due date, without a disbursement. A simple loan asks for the balance, the monthly payment and the payment day, and can become detailed later. Detalle de préstamo shows the debt, the terms and the plan; Pagar cuota splits principal (lowers the debt) from interest, insurance and costs (to "Intereses y cargos financieros", also in Reportes), and Abonar a capital simulates reducing the term or the payment before recalculating the plan. Each next installment is a pending payment in Home with the reminders of recurring expenses. Room 6 adds `loan_details`, synced as `loanDetails` (server V12)
+- Loans (S10-H01 and H02, REQ-PRE-01 to 10, AT-HU14-1 and 2, #107, #108): Nueva cuenta → Préstamo opens Nuevo préstamo, detailed or simple. A detailed loan asks for the amount, the destination account, installments, payment day, rate (M.V. or E.A.), **fixed payment or fixed principal** (2026-10-20), first due date, life insurance and other costs, and shows the first installment; the money arrives as a transfer from the loan, not as income. "Ya lo estoy pagando" registers a loan in progress with today's balance, the installments left and the next due date, without a disbursement. A simple loan asks for the balance, the monthly payment and the payment day, and can become detailed later. Detalle de préstamo shows the debt, the terms and the plan; Pagar cuota splits principal (lowers the debt) from interest, insurance and costs (to "Intereses y cargos financieros", also in Reportes), and Abonar a capital simulates reducing the term or the payment before recalculating the plan. Each next installment is a pending payment in Home with the reminders of recurring expenses. Room 6 adds `loan_details`, synced as `loanDetails` (server V12)
 
 ### Changed
 
@@ -288,7 +292,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Tags (S9-H02, REQ-ETQ-01 to 04, AT-HU10-1 and 2, #103): Ajustes → Etiquetas (also from Reportes, M6 #90) lists every tag with its month total and a pin; create, rename and delete (its movements stay, without a tag); the detail shows this month, last month or a range, the total, the expenses by category and the movements; pinned tags show their month total on Home
-- Reportes (S9-H01, REQ-REP-01 to 05, #102): week (Monday to Sunday), month or range; income, expenses and balance; the evolution of the last 6 periods with the change against the previous one; expenses and income by category (tap to see the subcategories); interest and fees paid per card; activity (movements and average per day); transfers and excluded categories do not count, a deferred purchase counts installment by installment on each due date and a refund on a card is income (PO, 2026-10-20). `ReportAggregator` is pure domain code
+- Reportes (S9-H01, REQ-REP-01 to 05, #102): week (Monday to Sunday), month or range; income, expenses and balance; the evolution of the last 6 periods with the change against the previous one; expenses and income by category (tap to see the subcategories); interest and fees paid per card; activity (movements and average per day); transfers and excluded categories do not count, a deferred purchase counts installment by installment on each due date and a refund on a card is income (2026-10-20). `ReportAggregator` is pure domain code
 - Exclude a category from reports (S9-H03, REQ-CAT-04, #85): Categorías → a main category's options → "Excluir de reportes", with a warning before turning it on; its movements and its subcategories' stop counting in Home's monthly totals and the fox (and in Reportes), the balances do not change; Room 5 adds `categories.excludeFromReports`, synced as `excludeFromReports` (server V11)
 
 ### Changed
@@ -328,7 +332,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- "Continuar con Google" in Iniciar sesión and Registro (REQ-AUT-03, moved from S11 into 1.0.0 by the PO): Credential Manager gives a Google ID token for the web client id (`coffer.googleWebClientId` in `gradle.properties`; empty keeps the button disabled) and `POST /api/v1/auth/google` signs in, links by email or signs up
+- "Continuar con Google" in Iniciar sesión and Registro (REQ-AUT-03, moved from S11 into 1.0.0): Credential Manager gives a Google ID token for the web client id (`coffer.googleWebClientId` in `gradle.properties`; empty keeps the button disabled) and `POST /api/v1/auth/google` signs in, links by email or signs up
 - Import from Cashew (S8-H01): Ajustes → Importar y exportar asks where the file comes from (only Cashew for now), reads the CSV in streaming (separator and encoding detected), suggests the column mapping (editable), and before importing shows the rows ready, the rows with errors, the possible duplicates (skipped by default) and the unknown accounts and categories, each created or associated with an existing one ("Crear todas"); Cashew's two-row transfers become one transfer and its budget becomes the tag; `ImportWorker` writes batches of 500 in the background, all pending sync, and the screen keeps the last summary
 - Export to CSV (S8-H02) with an optional range (all, this month, last month, custom) in Coffer's native format (`date, type, amount, account, destination_account, category, subcategory, tag, note`)
 - Release pipeline (S8-OPS02): the instrumented tests run on an API 31 emulator before signing (`instrumented.yml`, also on PRs that touch them)
@@ -339,7 +343,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Credit cards (S7-H01): Nueva tarjeta de crédito (name, credit limit, current available credit — the difference is the initial debt, due as a purchase in one installment of the period —, cut and payment days, rate in M.V. or E.A. with the conversion visible, first installment interest-free), reached by choosing Tarjeta de crédito in Nueva cuenta, and its edit; Detalle de tarjeta with the debt and credit used, what is due this period, the terms and the active deferred purchases; synced as `creditCardDetails`, `deferredPurchase` and `installment` (Room version 4)
-- Card engine: `RateConverter` (2 % M.V. ↔ 26,8242 % E.A.), `InstallmentCalculator` (fixed principal, interest on the balance with a 30-day month, the last installment absorbs the rounding) and `CardPeriodCalculator` (cuts on the 28th to 31st follow short months; payment on the first payment day after the cut; purchases between the cut and the payment carry no extra interest, PO 2026-10-19)
+- Card engine: `RateConverter` (2 % M.V. ↔ 26,8242 % E.A.), `InstallmentCalculator` (fixed principal, interest on the balance with a 30-day month, the last installment absorbs the rounding) and `CardPeriodCalculator` (cuts on the 28th to 31st follow short months; payment on the first payment day after the cut; purchases between the cut and the payment carry no extra interest, 2026-10-19)
 - Purchases in installments (S7-H02): choosing a card in Nueva transacción shows Condiciones del crédito with 1 installment by default; from 2 on, the card's rate, editable (0 % agreements); the plan is written with the expense in one database transaction, and deleting the expense deletes its plan
 - Card payment (S7-H03): Hoja · Pagar tarjeta with pago mínimo (what is due) or pago total (the whole debt plus the period's interest, no future interest), source account and an editable amount split into fees, interest and principal; only the principal lowers the debt; the minimum settles the period's installments and the total cancels the future ones; the card's payment is a pending payment in Home and Gastos recurrentes with the same window, urgency and notices as recurring expenses; the detail of a payment shows its split
 - Tests: `RateConverterTest`, `InstallmentCalculatorTest`, `CardPeriodCalculatorTest`, `CreditCardTest`, `CardCodecTest`, the 3 → 4 migration, a card notice in `ReminderWorkerTest` and screenshots of the card screens
@@ -369,7 +373,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Within a day the newest movement goes first (PO, 2026-10-18)
+- Within a day the newest movement goes first (2026-10-18)
 
 ## [0.5.0] - 2026-10-18
 
@@ -378,7 +382,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Accounts (S4-H01): Gestión de cuentas with balances, Nueva cuenta (cash, debit, savings; cards and loans show "Disponible pronto"), Detalle de cuenta with "Cómo se calcula" and its movements, Editar cuenta (name, initial balance, include in total; the type never changes), Cuentas desactivadas with Reactivar
 - Removing an account (SEQ-12): deactivate (recommended), move its movements to another active account (transfers between both disappear) or delete it with its movements after typing its name, with the impact shown first (REQ-CTA-05)
 - Categories (S4-H02): expense and income tabs with this month's totals, new category or subcategory (one level, same kind), rename, and delete with its subcategories moving every movement to the chosen category; "Intereses y cargos financieros" cannot be deleted while a card or loan exists
-- Home (S4-H03): total available balance with the change against last month's close, the fox with its mood (rules approved by the PO), quick actions (disabled until S5), accounts carousel and the last 5 days grouped by Hoy, Ayer, Antier and date
+- Home (S4-H03): total available balance with the change against last month's close, the fox with its mood, quick actions (disabled until S5), accounts carousel and the last 5 days grouped by Hoy, Ayer, Antier and date
 - Settings links to Categorías and Cuentas desactivadas
 - `BalanceCalculator`, `FoxRules` and the account and category use cases; every write is atomic, stays PENDING and requests a sync
 - Base categories get icons on new accounts

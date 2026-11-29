@@ -153,13 +153,13 @@ class DraftsTest {
     fun aMailRuleWinsOverTheDigitsAndDigitsOnlyMatchTheProvidersAccountType() =
         runBlocking {
             val savings = f.account("Ahorros", 100_000)
-            SetLastDigits(f.accounts, sync)(savings, "6858")
+            SetLastDigits(f.accounts, sync)(savings, "8812")
             val visa = f.account("Visa", type = "CREDIT_CARD")
             val rappi = f.account("RappiCuenta", 0)
-            // T.Cred *6858 is a card: the savings account ending the same is not it
-            val card = draft("EXITO", "6858", source = "BANCOLOMBIA_TC")
+            // T.Cred *8812 is a card: the savings account ending the same is not it
+            val card = draft("EXITO", "8812", source = "BANCOLOMBIA_TC")
             assertNull(suggest(f.drafts.get(card)!!).accountId)
-            f.mailRules.save("BANCOLOMBIA_TC", "6858", visa)
+            f.mailRules.save("BANCOLOMBIA_TC", "8812", visa)
             assertEquals(visa, suggest(f.drafts.get(card)!!).accountId)
             // A provider without digits only has its rule
             val received = draft("Bancolombia", null, 50_000, source = "RAPPICUENTA", type = "INCOME")
@@ -184,15 +184,15 @@ class DraftsTest {
     fun aTransferBetweenOwnAccountsIsOneDraftAndPaymentsToOthersAreNot() =
         runBlocking {
             val bancolombia = f.account("Bancolombia", 2_000_000)
-            SetLastDigits(f.accounts, sync)(bancolombia, "2309")
+            SetLastDigits(f.accounts, sync)(bancolombia, "4471")
             val rappi = f.account("RappiCuenta", 0)
             f.mailRules.save("RAPPICUENTA", null, rappi)
             val at = Instant.parse("2026-10-29T15:36:00Z")
-            val out = draft("@rp1077", "2309", 1_000_000, at = at)
+            val out = draft("@demo123", "4471", 1_000_000, at = at)
             draft("Bancolombia", null, 1_000_000, source = "RAPPICUENTA", type = "INCOME", at = at.plusSeconds(40))
             // Two payments of the same amount to other people, a minute apart, stay two expenses
-            draft("Jorge", "2309", 50_000, at = at.plusSeconds(600))
-            draft("Ana", "2309", 50_000, at = at.plusSeconds(630))
+            draft("Jorge", "4471", 50_000, at = at.plusSeconds(600))
+            draft("Ana", "4471", 50_000, at = at.plusSeconds(630))
 
             val listed = f.drafts.observeAll().first()
             assertEquals(3, listed.size)

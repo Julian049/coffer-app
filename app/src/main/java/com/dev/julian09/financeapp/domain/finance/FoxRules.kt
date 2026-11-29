@@ -19,7 +19,7 @@ data class FoxMood(
     val payment: DuePayment? = null,
 )
 
-/** Rules approved by the PO on 2026-10-17: the first that holds wins. */
+/** Rules approved on 2026-10-17: the first that holds wins. */
 object FoxRules {
     private const val GOAL_DAYS = 7
 

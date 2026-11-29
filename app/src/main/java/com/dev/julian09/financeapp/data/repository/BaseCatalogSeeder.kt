@@ -84,7 +84,7 @@ class BaseCatalogSeeder
         )
 
         private companion object {
-            // Approved by the PO in the S3 planning (detailed-design §6.9.10)
+            // Approved in the S3 planning (detailed-design §6.9.10)
             val BASE =
                 listOf(
                     Base(

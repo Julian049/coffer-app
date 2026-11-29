@@ -2,7 +2,7 @@
 
 Source of truth: ../docs/08-ui/icons/{brand,mascot}/ (fixed file names, 1024 x 1024, transparent).
 Target: app/src/main/res/drawable-nodpi/<name with underscores>.webp, referenced only as R.drawable.*.
-Needs Pillow with WebP support. Run it again after the PO replaces an image, then open a PR.
+Needs Pillow with WebP support. Run it again after an image is replaced, then open a PR.
 """
 import sys
 from pathlib import Path

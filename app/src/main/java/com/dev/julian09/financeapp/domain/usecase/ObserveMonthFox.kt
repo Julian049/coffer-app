@@ -14,7 +14,7 @@ import java.time.YearMonth
 import javax.inject.Inject
 
 /**
- * M14 (#97, PO 2026-10-21): the mascot of a month in Historial. The current month shows Home's; a past month the
+ * M14 (#97, 2026-10-21): the mascot of a month in Historial. The current month shows Home's; a past month the
  * state it closed with, by the same rules as on its last day, without pending payments (they belong to today).
  */
 class ObserveMonthFox

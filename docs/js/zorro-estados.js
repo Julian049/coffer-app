@@ -43,7 +43,7 @@
     },
     twinkle: (l) => [['img', kf([[0, { opacity: 0.55, transform: 'scale(0.82) rotate(-6deg)' }], [0.5, { opacity: 1, transform: 'scale(1.06) rotate(4deg)' }], [1, { opacity: 0.55, transform: 'scale(0.82) rotate(-6deg)' }]]), { duration: 2200, delay: l.layer === 'sparkle2' ? -1100 : 0, iterations: Infinity }]],
     pulse: (l, state) => [['img', kf([[0, { opacity: 0.35, transform: 'scale(0.94)' }], [0.5, { opacity: 1, transform: 'scale(1.04)' }], [1, { opacity: 0.35, transform: 'scale(0.94)' }]]), { duration: PULSE[state] || 2000, iterations: Infinity }]],
-    // La gota cae con ease-in a propósito: así lo pide el handoff del PO (§4.4 drip)
+    // La gota cae con ease-in a propósito: así lo pide el handoff de diseño (§4.4 drip)
     drip: () => [ // taste-skill-ignore
       ['img', kf([[0, { opacity: 0 }], [0.15, { opacity: 0 }], [0.3, { opacity: 1 }], [0.8, { opacity: 1 }], [1, { opacity: 0 }]], 'ease-in'), { duration: 3400, iterations: Infinity }],
       ['wrap', kf([[0, { transform: 'translateY(-1%)' }], [0.15, { transform: 'translateY(-1%)' }], [0.3, { transform: 'translateY(0%)' }], [0.8, { transform: 'translateY(2.4%)' }], [1, { transform: 'translateY(3.4%)' }]], 'ease-in'), { duration: 3400, iterations: Infinity }],

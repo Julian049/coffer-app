@@ -310,7 +310,7 @@ private fun ExportCard(
     }
 }
 
-/** "¿De dónde importas?" (PO, 2026-10-19): only Cashew in v1.0.0. */
+/** "¿De dónde importas?" (2026-10-19): only Cashew in v1.0.0. */
 @Composable
 private fun SourceSheet(actions: ImportExportActions) {
     val colors = CofferTheme.colors

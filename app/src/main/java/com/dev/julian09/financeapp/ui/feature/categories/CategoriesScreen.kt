@@ -284,7 +284,7 @@ private fun CategoryCard(
                 drawStopIndicator = {},
             )
         }
-        // Figma «Mosaico»: the subcategories in tiles of three, then «Añadir subcategoría» as a link (PO, 2026-10-24)
+        // Figma «Mosaico»: the subcategories in tiles of three, then «Añadir subcategoría» as a link (2026-10-24)
         node.children.chunked(3).forEach { row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 row.forEach { child ->
@@ -421,7 +421,7 @@ private fun NewCategorySheet(
     }
 }
 
-/** REQ-CAT-03: subcategories go too, and every movement moves to the chosen category itself (PO, 2026-10-17). */
+/** REQ-CAT-03: subcategories go too, and every movement moves to the chosen category itself (2026-10-17). */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun DeleteCategorySheet(

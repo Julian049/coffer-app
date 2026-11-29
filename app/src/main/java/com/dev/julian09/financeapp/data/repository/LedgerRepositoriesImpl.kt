@@ -630,7 +630,7 @@ class TransactionRepositoryImpl
             to: Instant,
         ): Flow<List<Transaction>> = dao.observeRecurringPayments(from, to).map { rows -> rows.map { it.toDomain() } }
 
-        // shortcut: SQLite LIKE ignores case only for ASCII, so "cafe" misses "Café"; normalize text if the PO asks
+        // shortcut: SQLite LIKE ignores case only for ASCII, so "cafe" misses "Café"; normalize text if it is needed
 
         /** S15-DAT02: an amount typed in the search also matches the movements of exactly that value; no amount never matches. */
         private fun amountOf(query: String): Long = AmountQuery.parse(query)?.scaled ?: -1L

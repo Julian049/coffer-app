@@ -50,7 +50,7 @@ data class RecurringPayment(
     val recurringName: String,
 )
 
-/** Gastos recurrentes (PO, 2026-10-18): committed = covered + remaining; skipped occurrences count in neither. */
+/** Gastos recurrentes (2026-10-18): committed = covered + remaining; skipped occurrences count in neither. */
 data class RecurringSummary(
     val committed: Money = Money.ZERO,
     val pendingCount: Int = 0,
@@ -71,7 +71,7 @@ data class RecurringOverview(
 /** REQ-REC-09: one notice when the window opens and one on the due date if still unpaid. */
 enum class ReminderKind { WINDOW_OPEN, DUE_TODAY }
 
-/** A notice for a recurring expense or a card statement (S7: same window and notices, PO 2026-10-19). */
+/** A notice for a recurring expense or a card statement (S7: same window and notices, 2026-10-19). */
 data class Reminder(
     val payment: DuePayment,
     val kind: ReminderKind,

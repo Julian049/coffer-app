@@ -43,7 +43,7 @@ typealias CardErrors = Map<CardField, LedgerError>
 
 enum class CardField { NAME, LIMIT, DEBT, CUT_OFF, PAYMENT, RATE }
 
-/** Nueva tarjeta de crédito (REQ-TC-01 to 03, 13): [debt] is what is owed today, 0 by default (M2, PO 2026-10-20). */
+/** Nueva tarjeta de crédito (REQ-TC-01 to 03, 13): [debt] is what is owed today, 0 by default (M2, 2026-10-20). */
 data class CardDraft(
     val name: String,
     val creditLimit: Money,
@@ -169,7 +169,7 @@ class ObserveCards
             }
     }
 
-/** REQ-TC-10, PO 2026-10-19: the card's payment is a pending like a recurring one, with the same window and urgency. */
+/** REQ-TC-10, 2026-10-19: the card's payment is a pending like a recurring one, with the same window and urgency. */
 class ObserveCardDues
     @Inject
     constructor(

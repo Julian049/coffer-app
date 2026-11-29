@@ -52,7 +52,7 @@ android {
         }
     }
 
-    // Suffixes let staging and release live side by side on the PO's phone (manage-config §5.3)
+    // Suffixes let staging and release live side by side on one phone (manage-config §5.3)
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"

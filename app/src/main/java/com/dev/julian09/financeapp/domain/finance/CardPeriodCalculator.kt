@@ -54,7 +54,7 @@ object CardPeriodCalculator {
         paymentDay: Int,
     ): LocalDate = periodOf(purchase, cutOffDay, paymentDay).dueDate
 
-    /** Purchases between the cut and the payment carry no extra interest (PO, 2026-10-19, SRS §10.2). */
+    /** Purchases between the cut and the payment carry no extra interest (2026-10-19, SRS §10.2). */
     fun interestForGracePeriod(): Money = Money.ZERO
 
     private class Charges(
@@ -126,7 +126,7 @@ object CardPeriodCalculator {
         val owed = if (debt.isNegative) Money.ZERO else debt
 
         val last = charges(closed)
-        // PO, 2026-11-03 (#225): the minimum is an estimate, so any payment after the cut covers the closed period
+        // 2026-11-03 (#225): the minimum is an estimate, so any payment after the cut covers the closed period
         if (payments.isEmpty() && paid < last.due) {
             return CardStatement(
                 closed,

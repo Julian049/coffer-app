@@ -434,7 +434,7 @@ private fun paymentChip(daysLeft: Long) =
         else -> "Pago en $daysLeft días"
     }
 
-/** Próximos pagos (S6-UI02): only the ones inside the reminder window (PO, 2026-10-18); they never touch the balance. */
+/** Próximos pagos (S6-UI02): only the ones inside the reminder window (2026-10-18); they never touch the balance. */
 @Composable
 private fun UpcomingPayments(
     pending: List<DuePayment>,

@@ -94,7 +94,7 @@ class RenameCategory
 
 /**
  * REQ-CAT-02, 03: subcategories go with their parent, and all their movements move to [targetId] itself.
- * "Intereses y cargos financieros" stays while a card or a loan could need it (PO, 2026-10-17).
+ * "Intereses y cargos financieros" stays while a card or a loan could need it (2026-10-17).
  */
 class DeleteCategory
     @Inject

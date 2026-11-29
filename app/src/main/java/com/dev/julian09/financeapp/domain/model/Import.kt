@@ -19,7 +19,7 @@ data class CsvRecord(
     val values: List<String>,
 )
 
-/** Where a file comes from (PO, 2026-10-19): only Cashew in v1.0.0; Coffer's own format and other apps come later. */
+/** Where a file comes from (2026-10-19): only Cashew in v1.0.0; Coffer's own format and other apps come later. */
 enum class ImportSource { CASHEW, }
 
 /** What a column can feed (REQ-IMP-02). Cashew gives one signed amount: the sign says expense or income. */

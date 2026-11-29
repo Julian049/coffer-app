@@ -13,7 +13,7 @@ const val RECURRING_WINDOW_DAYS = 3L
 /**
  * 2.4-07: the pending recurring expense an expense draft pays: same account, the exact amount (the estimated one or the last
  * paid) and a due date at most [RECURRING_WINDOW_DAYS] from the draft's [day]. The closest due date wins. The amount is exact on
- * purpose (PO, 2026-11-05): charges in another currency do not match yet and a margin would come later as a patch.
+ * purpose (2026-11-05): charges in another currency do not match yet and a margin would come later as a patch.
  */
 fun matchRecurring(
     draft: TransactionDraft,

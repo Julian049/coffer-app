@@ -350,7 +350,7 @@ class TransactionFormViewModel
                     destinationAccountId = s.destinationId,
                     categoryId = s.categoryId,
                     tagIds = if (s.type == TransactionType.TRANSFER) emptyList() else s.tagIds,
-                    // Without a title the movement is saved under its category's name (PO, 2026-10-23)
+                    // Without a title the movement is saved under its category's name (2026-10-23)
                     note =
                         s.note.ifBlank {
                             choices.value.categories

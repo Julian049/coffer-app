@@ -44,7 +44,7 @@ class RegisterViewModel
                 when (field) {
                     AuthField.DisplayName -> it.copy(displayName = value)
                     AuthField.Email -> it.copy(email = value)
-                    // Usernames are lowercase by contract; typing "Julian" just works
+                    // Usernames are lowercase by contract; typing "Ana" just works
                     AuthField.Username -> it.copy(username = value.lowercase().trim())
                     AuthField.Password -> it.copy(password = value)
                     AuthField.Identifier, AuthField.Code -> it
