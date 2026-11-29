@@ -11,9 +11,9 @@ plugins {
 
 android {
     namespace = "com.dev.julian09.financeapp"
-    // Compiling against 37 lets current AndroidX and OkHttp 5 build; behavior still follows targetSdk 36
+    // Compiling against 37.1 lets current AndroidX (Compose 1.13) and OkHttp 5 build; behavior still follows targetSdk 36
     compileSdk {
-        version = release(37)
+        version = release(37) { minorApiLevel = 1 }
     }
 
     defaultConfig {
