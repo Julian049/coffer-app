@@ -84,7 +84,7 @@ class ReportDetailsTest {
         val detail = ReportDetails.category(food.id, reports, firstMovement = LocalDate.of(2026, 8, 5))!!
 
         assertEquals(Money.ofPesos(378_000), detail.spent)
-        // September up to the 20th, as Cambios por categoría (PO, 2026-10-26)
+        // September up to the 20th, as Cambios por categoría (2026-10-26)
         assertEquals(Money.ofPesos(300_000), detail.previous)
         assertEquals(Money.ofPesos(78_000), detail.vsPrevious)
         // August and September only: May to July were before the first movement

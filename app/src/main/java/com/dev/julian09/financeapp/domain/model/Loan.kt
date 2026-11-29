@@ -7,7 +7,7 @@ import java.util.UUID
 
 enum class LoanMode { DETAILED, SIMPLE }
 
-/** REQ-PRE-03 (SRS 1.2): fixed payment (French) or fixed principal, chosen per loan (PO, 2026-10-20). */
+/** REQ-PRE-03 (SRS 1.2): fixed payment (French) or fixed principal, chosen per loan (2026-10-20). */
 enum class Amortization { FIXED_PAYMENT, FIXED_PRINCIPAL }
 
 /**

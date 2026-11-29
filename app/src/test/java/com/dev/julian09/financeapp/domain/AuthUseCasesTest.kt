@@ -19,7 +19,7 @@ class AuthUseCasesTest {
     @Test
     fun `an invalid registration never reaches the network`() =
         runTest {
-            val result = RegisterUser(repository)(RegisterInput(" ", "no-es-correo", "Julian B", "corta"))
+            val result = RegisterUser(repository)(RegisterInput(" ", "no-es-correo", "Ana P", "corta"))
 
             val fields = (result.exceptionOrNull() as AuthFailure.Invalid).fields
             assertEquals(setOf(AuthField.DisplayName, AuthField.Email, AuthField.Username, AuthField.Password), fields.keys)
@@ -29,7 +29,7 @@ class AuthUseCasesTest {
     @Test
     fun `a valid registration goes to the repository`() =
         runTest {
-            RegisterUser(repository)(RegisterInput("Julian", "julian@correo.com", "julian.b_9", "clave-segura"))
+            RegisterUser(repository)(RegisterInput("Ana", "ana@correo.com", "ana.p_9", "clave-segura"))
             coVerify(exactly = 1) { repository.register(any()) }
         }
 

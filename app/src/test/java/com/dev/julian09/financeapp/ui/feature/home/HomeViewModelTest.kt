@@ -138,7 +138,7 @@ class HomeViewModelTest {
         runBlocking {
             val debit = f.account("Débito", 1_000_000)
             f.tx("INCOME", 100_000, debit, at = day("2026-10-05"))
-            // Created this month: it has no previous close (PO, 2026-10-17)
+            // Created this month: it has no previous close (2026-10-17)
             f.account("Nueva", 400_000, createdAt = day("2026-10-10"))
 
             val s = state().dashboard

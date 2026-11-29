@@ -16,7 +16,7 @@ import org.robolectric.annotation.Config
 import java.time.Instant
 import java.time.YearMonth
 
-/** S11-QA05: M14, the mascot of a month in Historial (PO, 2026-10-21: a past month shows how it closed). */
+/** S11-QA05: M14, the mascot of a month in Historial (2026-10-21: a past month shows how it closed). */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class MonthFoxTest {

@@ -44,9 +44,9 @@ class AuthRepositoryImplTest {
         runTest {
             server.enqueue(json(200, authBody("a", "r-0123456789012345678")))
 
-            val result = repository.login(LoginInput("julianb", "clave-segura"))
+            val result = repository.login(LoginInput("anap", "clave-segura"))
 
-            assertEquals("julianb", result.getOrThrow().username)
+            assertEquals("anap", result.getOrThrow().username)
             assertEquals(SessionState.Active(TEST_USER.toDomain()), repository.observeSession().first())
         }
 
@@ -57,7 +57,7 @@ class AuthRepositoryImplTest {
 
             val result = repository.loginWithGoogle("google-id-token-0123456789")
 
-            assertEquals("julianb", result.getOrThrow().username)
+            assertEquals("anap", result.getOrThrow().username)
             val request = server.takeRequest()
             assertEquals("/api/v1/auth/google", request.url.encodedPath)
             assertNull(request.headers["Authorization"])
@@ -71,28 +71,28 @@ class AuthRepositoryImplTest {
     fun `server problems become failures the screens understand`() =
         runTest {
             server.enqueue(json(401, """{"code":"FIN-AUTH-INVALID","detail":"Usuario o contraseña incorrectos."}"""))
-            assertEquals(AuthFailure.WrongCredentials, repository.login(LoginInput("julianb", "mala")).exceptionOrNull())
+            assertEquals(AuthFailure.WrongCredentials, repository.login(LoginInput("anap", "mala")).exceptionOrNull())
 
             server.enqueue(json(429, """{"code":"FIN-RATE-LIMIT"}""").newBuilder().addHeader("Retry-After", "42").build())
-            assertEquals(AuthFailure.TooManyAttempts(42), repository.login(LoginInput("julianb", "mala")).exceptionOrNull())
+            assertEquals(AuthFailure.TooManyAttempts(42), repository.login(LoginInput("anap", "mala")).exceptionOrNull())
 
             server.enqueue(json(409, """{"code":"FIN-CONFLICT","detail":"Ese correo ya está registrado."}"""))
-            val taken = repository.register(RegisterInput("Julian", "j@correo.com", "julianb", "clave-segura")).exceptionOrNull()
+            val taken = repository.register(RegisterInput("Ana", "j@correo.com", "anap", "clave-segura")).exceptionOrNull()
             assertEquals(AuthFailure.Taken(AuthField.Email, "Ese correo ya está registrado."), taken)
 
             server.enqueue(json(400, """{"code":"FIN-VALIDATION","errors":[{"field":"username","message":"Muy corto"}]}"""))
-            val invalid = repository.register(RegisterInput("Julian", "j@correo.com", "jb", "clave-segura")).exceptionOrNull()
+            val invalid = repository.register(RegisterInput("Ana", "j@correo.com", "jb", "clave-segura")).exceptionOrNull()
             assertEquals(AuthFailure.Invalid(mapOf(AuthField.Username to "Muy corto")), invalid)
 
             server.enqueue(json(500, """{"code":"FIN-INTERNAL"}"""))
-            assertEquals(AuthFailure.Unexpected, repository.login(LoginInput("julianb", "x")).exceptionOrNull())
+            assertEquals(AuthFailure.Unexpected, repository.login(LoginInput("anap", "x")).exceptionOrNull())
         }
 
     @Test
     fun `no connection is its own failure`() =
         runTest {
             server.enqueue(MockResponse.Builder().onRequestStart(SocketEffect.CloseSocket()).build())
-            assertEquals(AuthFailure.NoConnection, repository.login(LoginInput("julianb", "x")).exceptionOrNull())
+            assertEquals(AuthFailure.NoConnection, repository.login(LoginInput("anap", "x")).exceptionOrNull())
         }
 
     @Test

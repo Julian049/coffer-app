@@ -296,7 +296,7 @@ internal fun LastDigitsField(
         value = value,
         onValueChange = onChange,
         label = "Últimos 4 dígitos · opcional",
-        placeholder = "2309",
+        placeholder = "1234",
         keyboardType = KeyboardType.Number,
         help = "Así reconocemos la cuenta en los comprobantes que reenvías por correo",
     )

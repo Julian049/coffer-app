@@ -64,13 +64,13 @@ class AuthViewModelsTest {
     fun `wrong credentials keep the identifier and clear the password`() {
         repository.next = Result.failure(AuthFailure.WrongCredentials)
         val vm = LoginViewModel(Login(repository))
-        vm.onIdentifier("julian@correo.com")
+        vm.onIdentifier("ana@correo.com")
         vm.onPassword("mala-clave")
         vm.submit()
 
         with(vm.state.value) {
             assertEquals("Usuario o contraseña incorrectos.", formError)
-            assertEquals("julian@correo.com", identifier)
+            assertEquals("ana@correo.com", identifier)
             assertEquals("", password)
             assertFalse(loading)
         }
@@ -80,7 +80,7 @@ class AuthViewModelsTest {
     fun `too many attempts says how long to wait`() {
         repository.next = Result.failure(AuthFailure.TooManyAttempts(42))
         val vm = LoginViewModel(Login(repository))
-        vm.onIdentifier("julianb")
+        vm.onIdentifier("anap")
         vm.onPassword("x")
         vm.submit()
 
@@ -91,7 +91,7 @@ class AuthViewModelsTest {
     fun `editing a field clears its error`() {
         val vm = LoginViewModel(Login(repository))
         vm.submit()
-        vm.onIdentifier("julianb")
+        vm.onIdentifier("anap")
 
         assertEquals(setOf(AuthField.Password), vm.state.value.errors.keys)
     }
@@ -99,8 +99,8 @@ class AuthViewModelsTest {
     @Test
     fun `expired session pre-fills the username`() {
         val vm = LoginViewModel(Login(repository))
-        vm.prefill("julianb")
-        assertEquals("julianb", vm.state.value.identifier)
+        vm.prefill("anap")
+        assertEquals("anap", vm.state.value.identifier)
     }
 
     @Test
@@ -108,13 +108,13 @@ class AuthViewModelsTest {
         repository.next = Result.failure(AuthFailure.Taken(AuthField.Email, "Ese correo ya está registrado."))
         val vm = RegisterViewModel(RegisterUser(repository), AcceptLegalTerms(consent))
         vm.onAcceptedLegal(true)
-        vm.onChange(AuthField.DisplayName, "Julian")
-        vm.onChange(AuthField.Email, "julian@correo.com")
-        vm.onChange(AuthField.Username, "JulianB ")
+        vm.onChange(AuthField.DisplayName, "Ana")
+        vm.onChange(AuthField.Email, "ana@correo.com")
+        vm.onChange(AuthField.Username, "AnaP ")
         vm.onChange(AuthField.Password, "clave-segura")
         vm.submit()
 
-        assertEquals("julianb", vm.state.value.username)
+        assertEquals("anap", vm.state.value.username)
         assertEquals(mapOf(AuthField.Email to "Ese correo ya está registrado."), vm.state.value.errors)
         assertNull(vm.state.value.formError)
     }
@@ -124,9 +124,9 @@ class AuthViewModelsTest {
         repository.next = Result.failure(AuthFailure.NoConnection)
         val vm = RegisterViewModel(RegisterUser(repository), AcceptLegalTerms(consent))
         listOf(
-            AuthField.DisplayName to "Julian",
+            AuthField.DisplayName to "Ana",
             AuthField.Email to "j@c.co",
-            AuthField.Username to "julianb",
+            AuthField.Username to "anap",
             AuthField.Password to "clave-segura",
         ).forEach { (field, value) -> vm.onChange(field, value) }
         vm.onAcceptedLegal(true)
@@ -139,9 +139,9 @@ class AuthViewModelsTest {
     fun `register needs the terms accepted and remembers them for the new user`() {
         val vm = RegisterViewModel(RegisterUser(repository), AcceptLegalTerms(consent))
         listOf(
-            AuthField.DisplayName to "Julian",
+            AuthField.DisplayName to "Ana",
             AuthField.Email to "j@c.co",
-            AuthField.Username to "julianb",
+            AuthField.Username to "anap",
             AuthField.Password to "clave-segura",
         ).forEach { (field, value) -> vm.onChange(field, value) }
 

@@ -27,7 +27,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.util.UUID
 
-/** S6-H01: what a recurring expense saves, when it starts and what the month's summary adds up (PO, 2026-10-18). */
+/** S6-H01: what a recurring expense saves, when it starts and what the month's summary adds up (2026-10-18). */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class RecurringTest {

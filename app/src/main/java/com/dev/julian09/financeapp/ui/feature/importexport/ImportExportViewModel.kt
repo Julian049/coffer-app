@@ -87,7 +87,7 @@ class ImportExportViewModel
                 ImportCatalog(accs, cats, status)
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ImportCatalog())
 
-        /** "Seleccionar archivo": first where it comes from (PO, 2026-10-19). */
+        /** "Seleccionar archivo": first where it comes from (2026-10-19). */
         fun startImport() = _state.update { it.copy(step = ImportStep.SOURCE, message = null) }
 
         fun chooseSource(source: ImportSource) = _state.update { it.copy(source = source, step = ImportStep.PICKING) }

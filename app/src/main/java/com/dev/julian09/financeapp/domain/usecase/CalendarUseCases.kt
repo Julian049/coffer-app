@@ -20,7 +20,7 @@ data class DayBalance(
     val change: Money,
 )
 
-/** REQ-CAL-03 default: the accounts in Inicio's total; cards and loans only when the user picks them (PO, 2026-10-26). */
+/** REQ-CAL-03 default: the accounts in Inicio's total; cards and loans only when the user picks them (2026-10-26). */
 fun defaultCalendarAccounts(accounts: List<Account>): Set<UUID> =
     accounts
         .filter { it.active && it.includeInTotal && !it.type.isDebt }

@@ -132,7 +132,7 @@ sealed interface SaveRuleResult {
     data object Invalid : SaveRuleResult
 }
 
-/** Nueva regla and its edit: whatever the user saves is theirs and sure (PO, 2.5). */
+/** Nueva regla and its edit: whatever the user saves is theirs and sure (2.5). */
 class SaveDraftRule
     @Inject
     constructor(

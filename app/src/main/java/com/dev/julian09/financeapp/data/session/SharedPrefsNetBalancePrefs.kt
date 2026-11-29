@@ -10,7 +10,7 @@ import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** Stays on the phone (PO, 2026-11-24): a new install starts with every card by its whole debt and every purchase in. */
+/** Stays on the phone (2026-11-24): a new install starts with every card by its whole debt and every purchase in. */
 @Singleton
 class SharedPrefsNetBalancePrefs
     @Inject

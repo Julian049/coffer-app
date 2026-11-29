@@ -118,7 +118,7 @@ class ReportAggregatorTest {
                 Installment(UUID.randomUUID(), deferred.id, i + 1, LocalDate.parse(due), Money.ofPesos(100_000), Money.ofPesos(6_000))
             }
         val payment = tx(TransactionType.TRANSFER, 112_000, "2026-10-05", destination = card, interest = 12_000)
-        // REQ-TC-09: a refund on the card is income (PO, 2026-10-20)
+        // REQ-TC-09: a refund on the card is income (2026-10-20)
         val refund = tx(TransactionType.INCOME, 20_000, "2026-10-06", salary, account = card)
         val r = report(listOf(purchase, payment, refund), listOf(deferred), plan)
         // Only October's installment, plus the interest of the payment

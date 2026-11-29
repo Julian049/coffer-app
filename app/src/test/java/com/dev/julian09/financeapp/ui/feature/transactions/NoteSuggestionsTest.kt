@@ -158,7 +158,7 @@ class NoteSuggestionsTest {
                             f.db
                                 .accounts()
                                 .get(it)!!
-                                .copy(lastDigits = "2309"),
+                                .copy(lastDigits = "4471"),
                         ),
                     )
                 }
@@ -175,7 +175,7 @@ class NoteSuggestionsTest {
                         20_000L * 10_000,
                         at,
                         "RESTAURANTE EL CORRAL",
-                        "2309",
+                        "4471",
                         at,
                         at,
                         syncState = SyncState.SYNCED,
@@ -195,7 +195,7 @@ class NoteSuggestionsTest {
             )
             assertEquals("Almuerzo", vm.state.value.note)
             assertEquals(food, vm.state.value.categoryId)
-            // The email says which account paid; the last «Almuerzo» was cash (PO, 2026-11-08)
+            // The email says which account paid; the last «Almuerzo» was cash (2026-11-08)
             assertEquals(nu, vm.state.value.accountId)
         }
 

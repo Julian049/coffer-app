@@ -136,7 +136,7 @@ fun MailProvidersContent(
                 color = colors.textSecondary,
                 textAlign = TextAlign.Center,
             )
-            // TODO(backlog 2.3, PO 2026-11-03): where a suggestion goes (a form or the support email) is still to be decided
+            // TODO(backlog 2.3, 2026-11-03): where a suggestion goes (a form or the support email) is still to be decided
             Text(
                 "¿Falta el tuyo? Sugiere un proveedor · Próximamente",
                 Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(top = 12.dp),

@@ -70,7 +70,7 @@ data class DraftRuleFormState(
                 (!exactAmount || amountDigits.isNotEmpty()) &&
                 (!oneAccount || accountId != null)
 
-    /** A probable rule turns sure (and the user's) when saved (PO, 2026-11-23). */
+    /** A probable rule turns sure (and the user's) when saved (2026-11-23). */
     val turnsSure: Boolean get() = editing?.level == RuleLevel.PROBABLE
 
     /** Why Coffer made it, on top of Editar regla (`259:807`, `261:676`); null for the user's rules. */
@@ -117,7 +117,7 @@ class DraftRuleFormViewModel
             ) { accs, cats, totals ->
                 DraftRuleChoices(
                     accs.filter { it.account.active && it.account.type.isPickable },
-                    // Incomes stay out of the rules for now (PO, 2.5)
+                    // Incomes stay out of the rules for now (2.5)
                     cats.filter { it.isPickable && it.kind == CategoryKind.EXPENSE },
                     totals.associate { it.categoryId to it.count },
                 )

@@ -25,4 +25,4 @@ class FakeSessionStore(
     }
 }
 
-val TEST_USER = StoredUser("u-1", "julianb", "Julian", "julian@correo.com", "COP")
+val TEST_USER = StoredUser("u-1", "anap", "Ana", "ana@correo.com", "COP")
