@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.1] - 2026-11-28
+
 ### Fixed
 - Conectar correo: the Gmail filter step now filters by the sender's domain, so every address a bank sends from is forwarded (#260).
 
