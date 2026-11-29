@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Conectar correo: the Gmail filter step now filters by the sender's domain, so every address a bank sends from is forwarded (#260).
+
 ### Changed
 - compileSdk 37 -> 37.1, required by Compose 1.13 (BOM 2026.11.01); targetSdk stays 36.
 - Dependency bumps (Dependabot): Compose BOM 2026.11.01, kotlinx-serialization 1.13.0, Firebase Messaging 26.0.2, Robolectric 4.18.1, Roborazzi 1.79.0, KSP 2.3.14, Gradle 9.9.2.

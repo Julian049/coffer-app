@@ -150,6 +150,8 @@ private val STEPS =
         "En Gmail (en el computador), abre Configuración → Ver todos los ajustes → Reenvío y correo POP/IMAP.",
         "Toca «Añadir una dirección de reenvío» y pega tu dirección de Coffer.",
         "Gmail envía un código a Coffer. Vuelve aquí, toca «Buscar el código de nuevo» y pégalo en Gmail.",
-        "Abre un comprobante de Bancolombia, toca ⋮ → «Filtrar mensajes como este», elige «Reenviar a» tu dirección de Coffer " +
-            "y crea el filtro. Repite con uno de RappiCard.",
+        // By domain, not by address: a bank may send from more than one address
+        "Toca el ícono de opciones de la barra de búsqueda de Gmail. En «De» escribe solo lo que va después de la @ del " +
+            "remitente (en Bancolombia, notificacionesbancolombia.com), toca «Crear filtro», marca «Reenviar a» tu dirección " +
+            "de Coffer y créalo. Así entran todas sus direcciones. Repite con RappiCard.",
     )
