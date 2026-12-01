@@ -11,8 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Proveedores de correo: «Importar a Gmail» exports a Gmail filter file (XML) that forwards the chosen providers' emails to the Coffer forwarding address (#266).
 
 ### Fixed
-- Conectar correo: the Gmail filter step now filters by the sender's domain, so every address a bank sends from is forwarded (#260).
 - A movement registered on its own from an email is saved once, even when the push worker and Inicio apply the same draft together: the draft is claimed atomically and draft registration runs one at a time (#265).
+
+## [2.5.1] - 2026-11-28
+
+### Fixed
+- Conectar correo: the Gmail filter step now filters by the sender's domain, so every address a bank sends from is forwarded (#260).
 
 ### Changed
 - Neutral wording in comments, the changelog and the PR template; tests, screenshots and the last-digits placeholder use invented data (#261).
