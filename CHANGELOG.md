@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-01
+
+### Added
+- Proveedores de correo: «Importar a Gmail» exports a Gmail filter file (XML) that forwards the chosen providers' emails to the Coffer forwarding address (#266).
+
+### Fixed
+- A movement registered on its own from an email is saved once, even when the push worker and Inicio apply the same draft together: the draft is claimed atomically and draft registration runs one at a time (#265).
+
 ## [2.5.1] - 2026-11-28
 
 ### Fixed

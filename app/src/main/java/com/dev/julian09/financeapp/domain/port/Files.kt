@@ -16,6 +16,14 @@ interface CsvFiles {
     ): Int
 }
 
+/** A text file the user picked with the Storage Access Framework (CreateDocument); [uri] is the content URI. */
+interface TextFiles {
+    fun write(
+        uri: String,
+        text: String,
+    )
+}
+
 /** Where an import stands: running with its progress, or done with its summary. */
 data class ImportStatus(
     val running: Boolean = false,

@@ -28,7 +28,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.util.UUID
 
-/** changes-ui-2.3 §3: Proveedores de correo (196:437) and Hoja · Asociar tarjeta de crédito (196:655), at 390 × 844. */
+/** changes-ui-2.3 §3: Proveedores de correo (196:437), Hoja · Asociar tarjeta de crédito (196:655) and Hoja · Importar a Gmail (264:692), at 390 × 844. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
@@ -57,10 +57,18 @@ class MailProvidersScreenshotTest {
         )
 
     @Test
-    fun providersLight() = capture("mail_providers_light", dark = false) { MailProvidersContent(overview, onBack = {}, onOpen = {}) }
+    fun providersLight() =
+        capture("mail_providers_light", dark = false) { MailProvidersContent(overview, onBack = {}, onOpen = {}, onImportGmail = {}) }
 
     @Test
-    fun providersDark() = capture("mail_providers_dark", dark = true) { MailProvidersContent(overview, onBack = {}, onOpen = {}) }
+    fun providersDark() =
+        capture("mail_providers_dark", dark = true) { MailProvidersContent(overview, onBack = {}, onOpen = {}, onImportGmail = {}) }
+
+    @Test
+    fun gmailSheetLight() = capture("mail_gmail_sheet_light", dark = false) { GmailSheet() }
+
+    @Test
+    fun gmailSheetDark() = capture("mail_gmail_sheet_dark", dark = true) { GmailSheet() }
 
     @Test
     fun cardSheetLight() = capture("mail_card_sheet_light", dark = false) { CardSheet() }
@@ -82,6 +90,15 @@ class MailProvidersScreenshotTest {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             MailProviderSheetBody(sheet, overview.choicesFor(provider), onChoose = {}, onDigits = {})
             MailProviderSheetActions(sheet, onSave = {}, onUnlink = {})
+        }
+    }
+
+    // Associated first, as Proveedores de correo lists them
+    @Composable
+    private fun GmailSheet() {
+        val (linked, unlinked) = overview.lines.partition { it.associated }
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            GmailExportSheetBody(GmailExportSheet((linked + unlinked).map { it.provider }), onToggle = {}, onToggleAll = {}, onExport = {})
         }
     }
 
