@@ -1216,16 +1216,32 @@ class DraftRepositoryImpl
         override suspend fun apply(
             draftId: UUID,
             transaction: Transaction,
-        ) {
+        ) = claim(draftId) {
+            transactions.insert(transaction)
+            true
+        }
+
+        override suspend fun claim(
+            draftId: UUID,
+            write: suspend () -> Boolean,
+        ): Boolean {
             val paired = get(draftId)?.pairedId
-            db.withTransaction {
-                transactions.insert(transaction)
-                // One instant for both halves: Deshacer finds the pair by it
-                val now = clock.now()
-                dao.delete(draftId, now)
-                paired?.let { dao.delete(it, now) }
+            return try {
+                db.withTransaction {
+                    // One instant for both halves: Deshacer finds the pair by it
+                    val now = clock.now()
+                    if (dao.claim(draftId, now) == 0) return@withTransaction false
+                    paired?.let { dao.delete(it, now) }
+                    if (!write()) throw Declined()
+                    true
+                }
+            } catch (_: Declined) {
+                false
             }
         }
+
+        /** Rolls the claim back when the write it went with said no. */
+        private class Declined : RuntimeException()
 
         override suspend fun restore(id: UUID) = dao.restore(id, clock.now())
 

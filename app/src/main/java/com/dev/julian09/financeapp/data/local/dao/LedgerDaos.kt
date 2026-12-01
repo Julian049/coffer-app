@@ -917,6 +917,15 @@ interface DraftDao {
         now: Instant,
     )
 
+    /** [delete] only while the draft is still to review: 0 when another run already took it (each email registers once). */
+    @Query(
+        "UPDATE transaction_drafts SET deletedAt = :now, updatedAt = :now, syncState = 'PENDING' WHERE id = :id AND deletedAt IS NULL",
+    )
+    suspend fun claim(
+        id: UUID,
+        now: Instant,
+    ): Int
+
     /** Deshacer: the draft, and the half it was paired with (both were deleted in the same instant), are back to review. */
     @Query(
         "UPDATE transaction_drafts SET deletedAt = NULL, updatedAt = :now, syncState = 'PENDING' " +
