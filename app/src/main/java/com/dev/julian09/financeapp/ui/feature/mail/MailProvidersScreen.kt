@@ -1,5 +1,8 @@
 package com.dev.julian09.financeapp.ui.feature.mail
 
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -19,6 +22,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -30,6 +34,7 @@ import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.AccountBalance
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.CreditCard
+import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Storefront
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -39,10 +44,13 @@ import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -56,6 +64,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dev.julian09.financeapp.R
 import com.dev.julian09.financeapp.domain.model.Account
 import com.dev.julian09.financeapp.domain.model.AccountType
+import com.dev.julian09.financeapp.domain.model.GMAIL_FILTERS_FILE
 import com.dev.julian09.financeapp.domain.model.MailProvider
 import com.dev.julian09.financeapp.domain.model.MailProviderKind
 import com.dev.julian09.financeapp.domain.usecase.MailProviderLine
@@ -68,6 +77,7 @@ import com.dev.julian09.financeapp.ui.components.accountIcon
 import com.dev.julian09.financeapp.ui.components.accountTypeShortLabel
 import com.dev.julian09.financeapp.ui.theme.CofferShapes
 import com.dev.julian09.financeapp.ui.theme.CofferTheme
+import kotlinx.coroutines.launch
 import java.util.UUID
 
 /** The logo of each provider in the catalog; a provider without one shows its initial (changes-ui-2.3 §3). */
@@ -88,7 +98,29 @@ fun MailProvidersScreen(
 ) {
     val overview by viewModel.overview.collectAsStateWithLifecycle()
     val sheet by viewModel.sheet.collectAsStateWithLifecycle()
-    MailProvidersContent(overview, onBack, viewModel::open)
+    val address by viewModel.forwardingAddress.collectAsStateWithLifecycle()
+    val gmail by viewModel.gmail.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val saveFilters =
+        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/xml")) { uri ->
+            scope.launch {
+                if (!viewModel.saveGmail(uri?.toString())) {
+                    Toast.makeText(context, "No se pudo guardar el archivo.", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    MailProvidersContent(overview, onBack, viewModel::open, onImportGmail = if (address != null) viewModel::openGmail else null)
+    gmail?.let { g ->
+        AppBottomSheet(onDismiss = viewModel::dismissGmail) {
+            GmailExportSheetBody(
+                g,
+                onToggle = viewModel::toggleGmail,
+                onToggleAll = viewModel::toggleAllGmail,
+                onExport = { if (viewModel.exportGmail()) saveFilters.launch(GMAIL_FILTERS_FILE) },
+            )
+        }
+    }
     val current = overview
     sheet?.let { s ->
         if (current != null) {
@@ -112,6 +144,8 @@ fun MailProvidersContent(
     onBack: () -> Unit,
     onOpen: (MailProvider) -> Unit,
     modifier: Modifier = Modifier,
+    /** Opens Hoja · Importar a Gmail; null (no forwarding address yet) hides the «Gmail» group. */
+    onImportGmail: (() -> Unit)? = null,
 ) {
     val colors = CofferTheme.colors
     Column(modifier.fillMaxSize()) {
@@ -129,6 +163,7 @@ fun MailProvidersContent(
             val (linked, unlinked) = overview.lines.partition { it.associated }
             ProviderGroup("Asociados · ${linked.size}", linked, onOpen)
             ProviderGroup("Sin asociar · ${unlinked.size}", unlinked, onOpen)
+            onImportGmail?.let { GmailGroup(it) }
             Text(
                 "Por ahora estos son los proveedores disponibles. Iremos sumando más bancos y apps.",
                 Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -239,6 +274,136 @@ private fun ProviderRow(
             }
         }
         Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = colors.textSecondary)
+    }
+}
+
+/** Figma 196:437, group «Gmail»: one row like Ajustes' rows that opens Hoja · Importar a Gmail. */
+@Composable
+private fun GmailGroup(onClick: () -> Unit) {
+    val colors = CofferTheme.colors
+    Text("Gmail", Modifier.padding(top = 16.dp), style = MaterialTheme.typography.bodySmall, color = colors.textSecondary)
+    ListCard {
+        Row(
+            Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Box(Modifier.size(36.dp).background(colors.iconContainer, CircleShape), contentAlignment = Alignment.Center) {
+                Icon(Icons.Outlined.Download, contentDescription = null, tint = colors.iconOnContainer, modifier = Modifier.size(18.dp))
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text("Importar a Gmail", style = MaterialTheme.typography.titleSmall, color = colors.textPrimary)
+                Text(
+                    "Ordena en Gmail los correos de tus proveedores",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.textSecondary,
+                )
+            }
+            Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = colors.textSecondary)
+        }
+    }
+}
+
+/** Hoja · Importar a Gmail (264:692): which providers go into the Gmail filter file, then Exportar XML. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun GmailExportSheetBody(
+    sheet: GmailExportSheet,
+    onToggle: (String) -> Unit,
+    onToggleAll: () -> Unit,
+    onExport: () -> Unit,
+) {
+    val colors = CofferTheme.colors
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text("Importar a Gmail", style = MaterialTheme.typography.titleLarge, color = colors.textPrimary)
+        Text(
+            "Crea un archivo de filtros para que Gmail ordene los correos de estos proveedores.",
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.textSecondary,
+        )
+    }
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            "Se incluyen · ${sheet.checked.size} de ${sheet.providers.size}",
+            Modifier.weight(1f),
+            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
+            color = colors.textSecondary,
+        )
+        Box(Modifier.heightIn(min = 44.dp).clickable(onClick = onToggleAll), contentAlignment = Alignment.Center) {
+            Text(
+                if (sheet.checked.isEmpty()) "Marcar todos" else "Quitar todos",
+                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp, fontWeight = FontWeight.Medium),
+                color = colors.primary,
+            )
+        }
+    }
+    ListCard {
+        sheet.providers.forEachIndexed { i, p ->
+            if (i > 0) HorizontalDivider(thickness = 1.dp, color = colors.border)
+            val checked = p.source in sheet.checked
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .toggleable(checked, role = Role.Checkbox, onValueChange = { onToggle(p.source) })
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                ProviderLogo(p, 40)
+                FlowRow(
+                    Modifier.weight(1f),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    Text(
+                        p.name,
+                        Modifier.align(Alignment.CenterVertically),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = colors.textPrimary,
+                    )
+                    KindPill(p.kind, Modifier.align(Alignment.CenterVertically))
+                }
+                CheckBox(checked)
+            }
+        }
+    }
+    AppButton(
+        "Exportar XML",
+        onClick = onExport,
+        icon = Icons.Outlined.Download,
+        enabled = sheet.canExport,
+        modifier = Modifier.fillMaxWidth(),
+    )
+    Column(
+        Modifier.fillMaxWidth().background(colors.iconContainer, CofferShapes.card).padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Text(
+            "Cómo importarlo en Gmail",
+            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
+            color = colors.onPrimaryContainer,
+        )
+        Text(
+            stringResource(R.string.gmail_import_steps),
+            style = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp),
+            color = colors.onPrimaryContainer,
+        )
+    }
+}
+
+// Figma's 20 dp checkbox: primary with a white check, or surface with a 1.5 dp border
+@Composable
+private fun CheckBox(checked: Boolean) {
+    val colors = CofferTheme.colors
+    val shape = RoundedCornerShape(6.dp)
+    Box(
+        Modifier
+            .size(20.dp)
+            .background(if (checked) colors.primary else colors.surface, shape)
+            .then(if (checked) Modifier else Modifier.border(1.5.dp, colors.borderHighlight, shape)),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (checked) Icon(Icons.Outlined.Check, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(14.dp))
     }
 }
 
