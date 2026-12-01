@@ -24,6 +24,8 @@ import com.dev.julian09.financeapp.domain.port.RecurringRepository
 import com.dev.julian09.financeapp.domain.port.SyncScheduler
 import com.dev.julian09.financeapp.domain.port.TransactionRepository
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.UUID
@@ -167,17 +169,33 @@ class DraftRecurring
             draftId: UUID,
             recurringId: UUID,
             accountId: UUID,
+        ): UUID? = draftLock.withLock { payHeld(draftId, recurringId, accountId) }
+
+        /** [pay] for a caller that already holds [draftLock] (it is not reentrant). */
+        internal suspend fun payHeld(
+            draftId: UUID,
+            recurringId: UUID,
+            accountId: UUID,
         ): UUID? {
             val draft = drafts.get(draftId) ?: return null
             val paymentId = UUID.randomUUID()
-            val errors = payPending(recurringId, draft.amount, draft.occurredAt, accountId, draftId, draft.merchant, paymentId)
-            if (errors.isNotEmpty()) return null
-            drafts.discard(draftId)
+            // The payment and the end of the draft in one database transaction: a second run finds it taken and pays nothing
+            val paid =
+                drafts.claim(draftId) {
+                    payPending(recurringId, draft.amount, draft.occurredAt, accountId, draftId, draft.merchant, paymentId).isEmpty()
+                }
+            if (!paid) return null
             prefs.linkRecurring(learningKey(accountId, draft.merchant), recurringId)
             scheduler.requestSync()
             return paymentId
         }
     }
+
+/**
+ * One draft is registered by one run at a time: the push worker and Inicio may apply the same new draft together, and each
+ * would save its own movement (the database claim in [DraftRepository.claim] is the other half).
+ */
+private val draftLock = Mutex()
 
 /** REQ-COR-05 «Aplicar»: the draft as it came, when [SuggestDraft] found both its account and its category. */
 class ApplyDraft
@@ -191,16 +209,18 @@ class ApplyDraft
         private val learnRules: LearnRules,
     ) {
         /** False when something is missing: the caller opens Revisar transacción instead. */
-        suspend operator fun invoke(draftId: UUID): Boolean {
+        suspend operator fun invoke(draftId: UUID): Boolean = draftLock.withLock { applyHeld(draftId) }
+
+        private suspend fun applyHeld(draftId: UUID): Boolean {
             val draft = drafts.get(draftId) ?: return false
             val suggestion = suggest(draft)
             // A payment of a recurring expense is never registered twice: known, it pays that one; not known yet, Revisar asks
             draftRecurring.match(draft, suggestion.accountId)?.let { m ->
-                return m.linked && draftRecurring.pay(draftId, m.recurring.id, suggestion.accountId!!) != null
+                return m.linked && draftRecurring.payHeld(draftId, m.recurring.id, suggestion.accountId!!) != null
             }
             val transaction = draft.toTransaction(suggestion)?.normalized() ?: return false
             if (validator.check(transaction).isNotEmpty()) return false
-            drafts.apply(draftId, transaction)
+            if (!drafts.apply(draftId, transaction)) return false
             learnRules(transaction)
             scheduler.requestSync()
             return true
@@ -224,7 +244,9 @@ class AutoApplyDrafts
         private val learnRules: LearnRules,
     ) {
         /** How many movements were saved. */
-        suspend operator fun invoke(): Int {
+        suspend operator fun invoke(): Int = draftLock.withLock { applyHeld() }
+
+        private suspend fun applyHeld(): Int {
             if (!prefs.observeAutoSave().first()) return 0
             var saved = 0
             for (draft in drafts.observeAll().first()) {
@@ -234,7 +256,7 @@ class AutoApplyDrafts
                 val match = draftRecurring.match(draft, suggestion.accountId)
                 if (match != null) {
                     if (match.linked) {
-                        draftRecurring.pay(draft.id, match.recurring.id, suggestion.accountId!!)?.let {
+                        draftRecurring.payHeld(draft.id, match.recurring.id, suggestion.accountId!!)?.let {
                             prefs.addRegistered(it)
                             saved++
                         }
@@ -244,7 +266,7 @@ class AutoApplyDrafts
                 if (suggestion.level != DraftLevel.SURE) continue
                 val transaction = draft.toTransaction(suggestion)?.normalized() ?: continue
                 if (validator.check(transaction).isNotEmpty()) continue
-                drafts.apply(draft.id, transaction)
+                if (!drafts.apply(draft.id, transaction)) continue
                 learnRules(transaction)
                 prefs.addRegistered(transaction.id)
                 saved++

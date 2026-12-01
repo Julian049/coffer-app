@@ -370,11 +370,20 @@ interface DraftRepository {
 
     suspend fun count(): Int
 
-    /** Writes [transaction] and drops the draft (and its paired half) in one database transaction. */
+    /** Writes [transaction] and drops the draft (and its paired half) in one database transaction; false when already taken. */
     suspend fun apply(
         draftId: UUID,
         transaction: Transaction,
-    )
+    ): Boolean
+
+    /**
+     * Drops the draft (and its paired half) and runs [write] in one database transaction. False, with nothing written, when
+     * another run already took the draft or [write] returned false.
+     */
+    suspend fun claim(
+        draftId: UUID,
+        write: suspend () -> Boolean,
+    ): Boolean
 
     suspend fun discard(id: UUID)
 

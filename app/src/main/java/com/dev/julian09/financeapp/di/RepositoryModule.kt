@@ -3,6 +3,7 @@ package com.dev.julian09.financeapp.di
 import com.dev.julian09.financeapp.data.clock.SystemClock
 import com.dev.julian09.financeapp.data.importing.ImportSchedulerImpl
 import com.dev.julian09.financeapp.data.io.ContentCsvFiles
+import com.dev.julian09.financeapp.data.io.ContentTextFiles
 import com.dev.julian09.financeapp.data.local.RoomLocalDataEraser
 import com.dev.julian09.financeapp.data.push.FirebasePushTokens
 import com.dev.julian09.financeapp.data.reminder.NotificationPublisher
@@ -47,6 +48,7 @@ import com.dev.julian09.financeapp.domain.port.ServerStatusRepository
 import com.dev.julian09.financeapp.domain.port.SettingsRepository
 import com.dev.julian09.financeapp.domain.port.SyncScheduler
 import com.dev.julian09.financeapp.domain.port.TagRepository
+import com.dev.julian09.financeapp.domain.port.TextFiles
 import com.dev.julian09.financeapp.domain.port.TransactionRepository
 import dagger.Binds
 import dagger.Module
@@ -132,6 +134,9 @@ abstract class RepositoryModule {
 
     @Binds
     abstract fun bindCsvFiles(impl: ContentCsvFiles): CsvFiles
+
+    @Binds
+    abstract fun bindTextFiles(impl: ContentTextFiles): TextFiles
 
     @Binds
     abstract fun bindImportScheduler(impl: ImportSchedulerImpl): ImportScheduler

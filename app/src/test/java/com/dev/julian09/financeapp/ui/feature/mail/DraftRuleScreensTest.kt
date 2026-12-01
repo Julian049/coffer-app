@@ -103,9 +103,19 @@ class DraftRuleScreensTest {
 
             vm.move(1, 0)
 
+            // The dragged order reaches the state through combine, which may recompute after move returns
+            val dragged =
+                withTimeout(5_000) {
+                    vm.state.first {
+                        it.sure
+                            .firstOrNull()
+                            ?.rule
+                            ?.id == corral.id
+                    }
+                }
             assertEquals(
                 listOf("El Corral", "Uber"),
-                vm.state.value.sure
+                dragged.sure
                     .map { it.rule.merchant },
             )
             val stored = withTimeout(5_000) { f.draftRules.observeAll().first { it.first().id == corral.id } }

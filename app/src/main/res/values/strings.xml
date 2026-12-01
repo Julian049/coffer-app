@@ -1,2 +1,4 @@
 <resources>
+    <!-- Hoja · Importar a Gmail: how to load the filter file in Gmail -->
+    <string name="gmail_import_steps">1. Envíate el archivo al computador (por correo o Drive).\n2. En Gmail web abre ⚙ › Ver todos los ajustes › Filtros y direcciones bloqueadas.\n3. Si ya tenías filtros que reenvían a Coffer, bórralos.\n4. Toca «Importar filtros», elige el archivo y «Abrir archivo».\n5. Toca «Crear filtros».\nTu dirección de reenvío debe estar verificada en Conectar correo.</string>
 </resources>

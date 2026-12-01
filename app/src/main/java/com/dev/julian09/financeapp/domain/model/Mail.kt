@@ -17,6 +17,8 @@ data class MailProvider(
     val asksCard: Boolean,
     /** Which emails it covers, under its name in Hoja · Asociar proveedor. */
     val covers: String,
+    /** Gmail «from» terms for its emails (an address or a whole domain), for Importar a Gmail. */
+    val senders: List<String>,
 ) {
     /** A card's digits only match cards; a bank account's never match a card ending the same (roadmap-v2.3 2.3-02). */
     fun accepts(type: AccountType): Boolean =
@@ -32,15 +34,26 @@ data class MailProvider(
  * provider is one line here and its logo in `mailProviderLogo`; its drafts arrive before that with [name] as fallback.
  */
 object MailProviders {
+    // The account and the credit card alerts come from the same domains, so both share one Gmail filter
+    private val BANCOLOMBIA_SENDERS = listOf("an.notificacionesbancolombia.com", "ayn.notificacionesbancolombia.com")
+
     val all =
         listOf(
-            MailProvider("UBER", "Uber", MailProviderKind.MERCHANT, asksCard = false, covers = "Recibos de viajes y de Uber Eats"),
+            MailProvider(
+                "UBER",
+                "Uber",
+                MailProviderKind.MERCHANT,
+                asksCard = false,
+                covers = "Recibos de viajes y de Uber Eats",
+                senders = listOf("noreply@uber.com"),
+            ),
             MailProvider(
                 "BANCOLOMBIA",
                 "Bancolombia",
                 MailProviderKind.BANK,
                 asksCard = false,
                 covers = "Pagos, compras y transferencias de tu cuenta",
+                senders = BANCOLOMBIA_SENDERS,
             ),
             MailProvider(
                 "BANCOLOMBIA_TC",
@@ -48,15 +61,24 @@ object MailProviders {
                 MailProviderKind.BANK,
                 asksCard = true,
                 covers = "Alertas de compras con tus tarjetas de crédito Bancolombia",
+                senders = BANCOLOMBIA_SENDERS,
             ),
             MailProvider(
                 "RAPPICUENTA",
                 "RappiCuenta",
                 MailProviderKind.BANK,
                 asksCard = false,
-                covers = "Transferencias que recibes en RappiCuenta",
+                covers = "Transferencias que recibes y rentabilidad mensual",
+                senders = listOf("noreply@rappipay.co"),
             ),
-            MailProvider("RAPPICARD", "RappiCard", MailProviderKind.BANK, asksCard = true, covers = "Compras con tu tarjeta RappiCard"),
+            MailProvider(
+                "RAPPICARD",
+                "RappiCard",
+                MailProviderKind.BANK,
+                asksCard = true,
+                covers = "Compras con tu tarjeta RappiCard",
+                senders = listOf("noreply@rappicard.co"),
+            ),
         )
 
     fun of(source: String): MailProvider? = all.firstOrNull { it.source == source }
