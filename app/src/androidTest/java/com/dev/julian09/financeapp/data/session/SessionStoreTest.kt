@@ -25,6 +25,7 @@ import java.io.File
 @RunWith(AndroidJUnit4::class)
 class SessionStoreTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
+
     // One file per test: scope.cancel() releases the DataStore asynchronously, so a shared name can collide.
     private val file = File(context.filesDir, "session-test-${System.nanoTime()}.bin")
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
